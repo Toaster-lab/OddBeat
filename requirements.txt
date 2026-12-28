@@ -2,4 +2,3 @@ wfdb
 to be able to download things: pip install "wfdb[cloud]"
 numpy 
 matplotlib
-ipykernel
