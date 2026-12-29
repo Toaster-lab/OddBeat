@@ -21,4 +21,21 @@ def get_beat(signal, position):
 
 
 # to get labels:
-# labels.sample[_], labels.symbol(_)
+# labels.sample[_], labels.symbol[_]
+def find_valid_heartbeats(signal, labels):
+    heartbeat_position = []
+    heartbeat_label = []
+    for i in range(len(labels.sample)):
+        if labels.symbol[i] == "V" or labels.symbol[i] == "N":
+            position = labels.sample[i]
+            if position > 90 and position + 160 <= len(signal):
+                heartbeat_position.append(position)
+                heartbeat_label.append(labels.symbol[i])
+
+    return heartbeat_position, heartbeat_label
+
+def main():
+    pass
+
+if __name__ == "__main__":
+    main()
