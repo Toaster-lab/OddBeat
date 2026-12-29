@@ -13,7 +13,6 @@ def load_recording(patient_number):
     return signal, labels
 
 def get_beat(signal, position):
-    position = labels.sample[position]
     start = position - 90
     end = position + 160
     beat = signal[start : end]
@@ -35,17 +34,25 @@ def find_valid_heartbeats(signal, labels):
     return heartbeat_position, heartbeat_label
 
 def main():
-    all_v_positions = []
-    all_n_positions = []
+    beats = []
+    heartbeat_type = []
+    patient_number = []
     for i in range(100, 110):
         signal, labels = load_recording(i)
         heartbeat_position, heartbeat_label = find_valid_heartbeats(signal, labels)
         for j in range(len(heartbeat_position)):
             if heartbeat_label[j] == "V":
-                all_v_positions.append(get_beat(heartbeat_position[j]))
+                beats.append(get_beat(signal, heartbeat_position[j]))
+                heartbeat_type.append("V")
+                patient_number.append(i)
             if heartbeat_label[j] == "N":
-                all_n_positions.append(get_beat(heartbeat_position[j]))
-    return all_n_positions, all_v_positions
+                beats.append(get_beat(signal, heartbeat_position[j]))
+                heartbeat_type.append("N")
+                patient_number.append(i) 
+    print(len(beats),len(heartbeat_type),len(patient_number)) # all should be equal 
+    print(len(beats[0]))
+    print(patient_number[0],patient_number[-1])            
+    return beats, heartbeat_type, patient_number
 
 if __name__ == "__main__":
     main()
