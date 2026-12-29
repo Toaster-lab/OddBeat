@@ -2,15 +2,14 @@
 #  load data -> go to next mark -> if is a heartbeat? 
 # -> Is there enough room to cut it out? -> cut out and save
 # if anything is no -> skip it
-
-# loading data
 import wfdb
 
 # loading data
 def load_recording(patient_number):
     record = wfdb.rdrecord(f"data/mitdb/{patient_number}")
     labels = wfdb.rdann(f"data/mitdb/{patient_number}", "atr")
-    signal = record.p_signal[:, 0]
+    column = record.sig_name.index("MLII")  # MLII is not always the first columns f. e. patient 114
+    signal = record.p_signal[:, column]
     return signal, labels
 
 # all the patient file numbers available : need this to iterate through:
