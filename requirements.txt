@@ -1,4 +1,4 @@
 wfdb 
-to be able to download things: pip install "wfdb[cloud]"
+wfdb[cloud] ==7.0.0
 numpy 
 matplotlib
