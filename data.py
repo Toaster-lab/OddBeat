@@ -35,7 +35,17 @@ def find_valid_heartbeats(signal, labels):
     return heartbeat_position, heartbeat_label
 
 def main():
-    pass
+    all_v_positions = []
+    all_n_positions = []
+    for i in range(100, 110):
+        signal, labels = load_recording(i)
+        heartbeat_position, heartbeat_label = find_valid_heartbeats(signal, labels)
+        for j in range(len(heartbeat_position)):
+            if heartbeat_label[j] == "V":
+                all_v_positions.append(get_beat(heartbeat_position[j]))
+            if heartbeat_label[j] == "N":
+                all_n_positions.append(get_beat(heartbeat_position[j]))
+    return all_n_positions, all_v_positions
 
 if __name__ == "__main__":
     main()
