@@ -25,7 +25,7 @@ def find_valid_heartbeats(signal, labels):
     heartbeat_position = []
     heartbeat_label = []
     for i in range(len(labels.sample)):
-        if labels.symbol[i] == "V" or labels.symbol[i] == "N":
+        if labels.symbol[i] in ["V","N","R","L"]:
             position = labels.sample[i]
             if position > 90 and position + 160 <= len(signal):
                 heartbeat_position.append(position)
@@ -41,14 +41,12 @@ def main():
         signal, labels = load_recording(i)
         heartbeat_position, heartbeat_label = find_valid_heartbeats(signal, labels)
         for j in range(len(heartbeat_position)):
-            if heartbeat_label[j] == "V":
-                beats.append(get_beat(signal, heartbeat_position[j]))
-                heartbeat_type.append("V")
-                patient_number.append(i)
-            if heartbeat_label[j] == "N":
-                beats.append(get_beat(signal, heartbeat_position[j]))
-                heartbeat_type.append("N")
-                patient_number.append(i) 
+            beats.append(get_beat(signal, heartbeat_position[j]))
+            heartbeat_type.append(heartbeat_label[j])
+            patient_number.append(i)            
+
+
+    # test if everything saved correctly:    
     print(len(beats),len(heartbeat_type),len(patient_number)) # all should be equal 
     print(len(beats[0]))
     print(patient_number[0],patient_number[-1])            

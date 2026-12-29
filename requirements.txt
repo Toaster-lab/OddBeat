@@ -1,4 +1,3 @@
-wfdb 
 wfdb[cloud] ==7.0.0
 numpy 
 matplotlib
