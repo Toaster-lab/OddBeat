@@ -4,11 +4,13 @@
 # if anything is no -> skip it
 import wfdb
 import numpy as np 
+from pathlib import Path
 
 # loading data
 def load_recording(patient_number):
-    record = wfdb.rdrecord(f"data/mitdb/{patient_number}")
-    labels = wfdb.rdann(f"data/mitdb/{patient_number}", "atr")
+    path = Path(__file__).parent / "data" / "mitdb" / str(patient_number)
+    record = wfdb.rdrecord(path)
+    labels = wfdb.rdann(path, "atr")
     column = record.sig_name.index("MLII")  # MLII is not always the first columns f. e. patient 114
     signal = record.p_signal[:, column]
     return signal, labels
