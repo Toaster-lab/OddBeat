@@ -43,7 +43,7 @@ def find_valid_heartbeats(signal, labels):
 
     return heartbeat_position, heartbeat_label
 
-# Trying to implement scaling, so each type of beat is more different
+# Trying to implement centering, so every beat is about the same height
 def subtract_mean(beat):
     mean = np.mean(beat)
     #print(beat[0])
