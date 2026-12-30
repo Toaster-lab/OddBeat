@@ -44,9 +44,12 @@ def find_valid_heartbeats(signal, labels):
 # Trying to implement scaling, so each type of beat is more different
 def subtract_mean(beat):
     mean = np.mean(beat)
-    print(beat[0])
+    #print(beat[0])
     beat = beat - mean
-    print(beat[0])
+    #print(beat[0])
+    #print(f"the mean is: {mean}")
+    #print(beat[0:10])
+    return beat
 
 
 def main():
@@ -57,7 +60,7 @@ def main():
         signal, labels = load_recording(i)
         heartbeat_position, heartbeat_label = find_valid_heartbeats(signal, labels)
         for j in range(len(heartbeat_position)):           # iterating through all beats and saving them
-            beats.append(get_beat(signal, heartbeat_position[j]))
+            beats.append(subtract_mean(get_beat(signal, heartbeat_position[j])))
             heartbeat_type.append(heartbeat_label[j])
             patient_number.append(i)            
 
@@ -70,4 +73,3 @@ def main():
 
 if __name__ == "__main__":
     beats, heartbeat_type, patient_number = main()
-    subtract_mean(beats[0])
