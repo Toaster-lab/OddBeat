@@ -69,5 +69,10 @@ def main():
     print(patient_number[0],patient_number[-1])            
     return beats, heartbeat_type, patient_number
 
-if __name__ == "__main__":
-    beats, heartbeat_type, patient_number = main()
+# data  
+beats, heartbeat_type, patient_number = main()
+train_patients = [100, 108, 112, 113, 115, 117, 121, 122, 123, 209, 230, 234]
+validation_patients = [208, 200, 106, 119, 228, 201, 116, 202, 101, 220, 105, 205]
+test_patients = [233, 223, 203, 221, 213, 210, 215,
+            103, 222, 114, 219, 212, 231,
+            109, 111, 118, 124, 207, 214, 232]
