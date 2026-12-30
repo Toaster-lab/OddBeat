@@ -3,6 +3,7 @@
 # -> Is there enough room to cut it out? -> cut out and save
 # if anything is no -> skip it
 import wfdb
+import numpy as np 
 
 # loading data
 def load_recording(patient_number):
@@ -40,6 +41,14 @@ def find_valid_heartbeats(signal, labels):
 
     return heartbeat_position, heartbeat_label
 
+# Trying to implement scaling, so each type of beat is more different
+def subtract_mean(beat):
+    mean = np.mean(beat)
+    print(beat[0])
+    beat = beat - mean
+    print(beat[0])
+
+
 def main():
     beats = []
     heartbeat_type = []
@@ -60,4 +69,5 @@ def main():
     return beats, heartbeat_type, patient_number
 
 if __name__ == "__main__":
-    main()
+    beats, heartbeat_type, patient_number = main()
+    subtract_mean(beats[0])
